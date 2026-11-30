@@ -1,8 +1,9 @@
-# nlp-06-nlp-pipeline
+
+# nlp-06-nlp-pipeline-custom
 
 [![Python 3.14](https://img.shields.io/badge/python-3.14%2B-blue?logo=python)](pyproject.toml)
-[![CI](https://github.com/denisecase/nlp-06-nlp-pipeline/actions/workflows/ci-python-zensical.yml/badge.svg)](https://github.com/denisecase/nlp-06-nlp-pipeline/actions/workflows/ci-python-zensical.yml)
-[![Documentation](https://img.shields.io/badge/docs-site-blue?logo=github)](https://denisecase.github.io/nlp-06-nlp-pipeline/)
+[![CI](https://github.com/Brandon112123/nlp-06-nlp-pipeline-custom/actions/workflows/ci-python-zensical.yml/badge.svg)](https://github.com/Brandon112123/nlp-06-nlp-pipeline-custom/actions/workflows/ci-python-zensical.yml)
+[![Documentation](https://img.shields.io/badge/docs-site-blue?logo=github)](https://brandon112123.github.io/nlp-06-nlp-pipeline-custom/)
 
 [![uv managed](https://img.shields.io/badge/uv-managed-DE5FE9)](https://docs.astral.sh/uv/)
 [![ty type checked](https://img.shields.io/badge/ty-type_checked-2F80ED)](https://docs.astral.sh/ty/)
@@ -13,11 +14,13 @@
 
 ## Project Overview
 
-Author: Denise Case
+Author: Brandon Smith
 
-Date: 2026 October
+Date: 2026 November
 
 Sixth project in the Web Mining and Applied NLP course.
+
+Original project developed by Denise Case.
 
 This project introduces a complete natural language
 processing pipeline for working with web documents.
@@ -46,10 +49,22 @@ Extract, Validate, Transform, Analyze, Load (EVTAL).
 The project is configured in
 [pyproject.toml](pyproject.toml).
 
+## Customization
+
+This project will analyze research articles on emerging
+artificial intelligence in military operations.
+
+The goal is to identify common themes, emerging technologies,
+and potential challenges using natural language processing,
+word frequencies, and visualizations.
+
 ## Data
 
-The example retrieves an academic paper's abstract page
+The original example retrieves an academic paper's abstract page
 from [arXiv](https://arxiv.org/abs/2602.20021).
+
+The customized project will use research related to artificial
+intelligence and its application in military operations.
 
 The source document contains:
 
@@ -79,7 +94,7 @@ The pipeline has five stages:
 - **Analyze** - examine token frequencies and create visualizations.
 - **Load** - save the processed dataset to a CSV file.
 
-The example uses Requests for HTTP acquisition,
+The project uses Requests for HTTP acquisition,
 BeautifulSoup for HTML parsing,
 spaCy for linguistic text processing,
 Pandas for tabular data,
@@ -99,7 +114,7 @@ Explore these important project components:
 
 - [pyproject.toml](pyproject.toml) - project identity, dependencies, and tool configuration.
 - [src/nlp/pipeline_web_html.py](src/nlp/pipeline_web_html.py) - main EVTAL pipeline orchestrator.
-- [src/nlp/config.py](src/nlp/config.py) - example web page and path configuration.
+- [src/nlp/config.py](src/nlp/config.py) - web page and path configuration.
 - [src/nlp/stage01_extract.py](src/nlp/stage01_extract.py) - retrieve HTML.
 - [src/nlp/stage02_validate.py](src/nlp/stage02_validate.py) - validate HTML structure.
 - [src/nlp/stage03_transform.py](src/nlp/stage03_transform.py) - clean text and engineer NLP features.
@@ -120,18 +135,18 @@ The project uses [spaCy](https://spacy.io/)
 for tokenization and for flagging
 stopwords and punctuation.
 
-The example uses the `en_core_web_sm`
+The project uses the `en_core_web_sm`
 small English trained pipeline.
 
 The package is declared in
 [pyproject.toml](pyproject.toml)
 and installs with the project dependencies.
 
-The example uses spaCy to split text into tokens
+The project uses spaCy to split text into tokens
 and remove stopwords and punctuation.
 The same pipeline also provides part-of-speech tagging,
 dependency parsing, and named entity recognition.
-This example does not use those components.
+This project does not use those components.
 
 Text preprocessing remains useful in modern NLP,
 particularly when creating inspectable,
@@ -159,7 +174,7 @@ It calculates NLP features,
 produces frequency visualizations,
 and writes the results to a CSV file.
 
-Successful execution produces:
+Successful execution is expected to produce:
 
 ```shell
 ========================
@@ -167,7 +182,7 @@ Pipeline executed successfully!
 ========================
 ```
 
-The following files are created:
+The original example creates the following files:
 
 - `project.log` - pipeline execution log.
 - `data/raw/case_raw.html` - original HTML document.
@@ -178,6 +193,9 @@ The following files are created:
 These artifacts provide evidence of successful
 data acquisition, validation, transformation,
 analysis, and persistence.
+
+Custom project results will be added after
+the customized pipeline is executed.
 
 ### Example Visualizations
 
@@ -195,8 +213,8 @@ uv run python -m pytest
 
 ## Project Documentation
 
-The [hosted documentation site](https://denisecase.github.io/nlp-06-nlp-pipeline/)
-is published using Zensical and GitHub Pages.
+The [hosted documentation site](https://brandon112123.github.io/nlp-06-nlp-pipeline-custom/)
+uses Zensical and GitHub Pages.
 
 The documentation site is used to present the project report,
 covering such sections as data, methods, results, visualizations,
@@ -213,8 +231,8 @@ to check project files and publish the docs.
 
 GitHub Actions include:
 
-- [CI: Python and Documentation Checks](https://github.com/denisecase/nlp-06-nlp-pipeline/actions/workflows/ci-python-zensical.yml)
-- [CD: Documentation Deployment](https://github.com/denisecase/nlp-06-nlp-pipeline/actions/workflows/deploy-zensical.yml)
+- [CI: Python and Documentation Checks](https://github.com/Brandon112123/nlp-06-nlp-pipeline-custom/actions/workflows/ci-python-zensical.yml)
+- [CD: Documentation Deployment](https://github.com/Brandon112123/nlp-06-nlp-pipeline-custom/actions/workflows/deploy-zensical.yml)
 
 ## Developer Reference
 
@@ -283,7 +301,7 @@ git push -u origin main
 ## Developer Notes
 
 - Use the **UP ARROW** and **DOWN ARROW** in the terminal to scroll through past commands.
-- Use `CTRL+f` to find (and replace) text within a file.
+- Use `CMD+F` to find text within a file on macOS.
 
 ## Developer Tools
 
@@ -299,7 +317,9 @@ testing, documentation, and code quality.
 
 ## Links
 
-- [Hosted Documentation](https://denisecase.github.io/nlp-06-nlp-pipeline/)
+- [Hosted Documentation](https://brandon112123.github.io/nlp-06-nlp-pipeline-custom/)
+- [Original Example Repository](https://github.com/denisecase/nlp-06-nlp-pipeline)
 - [Professional Python Workflow Guide](https://denisecase.github.io/pro-analytics-02/)
 - [Citation](CITATION.cff)
 - [License](LICENSE)
+done
