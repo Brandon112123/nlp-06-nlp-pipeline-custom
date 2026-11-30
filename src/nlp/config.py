@@ -3,23 +3,18 @@
 Author: Brandon Smith
 Date: 2026-11
 
-(MODIFY YOUR VERSION OF THIS FILE)
-
-Stores configuration values for the web document EVTL pipeline.
-Source: arXiv abstract page for "Agents of Chaos" (2602.20021)
+Stores configuration values for the web document EVTAL pipeline.
+Source: arXiv research article on artificial intelligence in military operations.
 
 Purpose
 
-  Store configuration values.
+  Store configuration values for analyzing military AI research.
 
 Analytical Questions
 
-- What web page URL should be used as the data source?
+- What are the key themes in military AI research?
+- What challenges are discussed in the research?
 - Where should raw and processed data be stored?
-
-Edit your Python file to change:
-- PAGE_URL (source of the HTML web page document),
-- customize your output file name.
 """
 
 from pathlib import Path
@@ -28,10 +23,9 @@ from pathlib import Path
 # API CONFIGURATION
 # ============================================================
 
-# TODO: In your custom app, change the URL to work with a different page.
-PAGE_URL: str = "https://arxiv.org/abs/2602.20021"
+PAGE_URL: str = "https://arxiv.org/abs/2609.26507"
 
-# Let them know who we are (and that we're doing educational web mining).
+# Identify educational web mining requests.
 HTTP_REQUEST_HEADERS: dict = {
     "User-Agent": "Mozilla/5.0 (educational-use; web-mining-course)"
 }
@@ -45,7 +39,5 @@ DATA_PATH: Path = ROOT_PATH / "data"
 RAW_PATH: Path = DATA_PATH / "raw"
 PROCESSED_PATH: Path = DATA_PATH / "processed"
 
-# TODO: In your custom app, change the output file names from case_
-# to something that represents YOUR custom project.
-RAW_HTML_PATH: Path = RAW_PATH / "case_raw.html"
-PROCESSED_CSV_PATH: Path = PROCESSED_PATH / "case_processed.csv"
+RAW_HTML_PATH: Path = RAW_PATH / "military_ai_raw.html"
+PROCESSED_CSV_PATH: Path = PROCESSED_PATH / "military_ai_processed.csv"

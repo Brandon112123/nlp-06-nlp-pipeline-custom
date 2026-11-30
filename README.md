@@ -51,20 +51,29 @@ The project is configured in
 
 ## Customization
 
-This project will analyze research articles on emerging
-artificial intelligence in military operations.
+This project applies natural language processing to research
+on artificial intelligence in military operations.
 
-The goal is to identify common themes, emerging technologies,
-and potential challenges using natural language processing,
-word frequencies, and visualizations.
+The goal is to identify recurring themes and ethical challenges
+using text preprocessing, word frequencies, vocabulary statistics,
+and visualizations.
+
+### Research Question
+
+What key themes and ethical challenges are discussed in
+research on artificial intelligence in military operations?
 
 ## Data
 
-The original example retrieves an academic paper's abstract page
-from [arXiv](https://arxiv.org/abs/2602.20021).
+The original example retrieves the academic paper
+[Agents of Chaos](https://arxiv.org/abs/2602.20021).
 
-The customized project will use research related to artificial
-intelligence and its application in military operations.
+The customized project analyzes:
+
+- [The Ethics of Artificial Intelligence in Military Operations](https://arxiv.org/abs/2609.26507)
+- Source: arXiv
+- Submitted: September 22, 2026
+- Authors: Nicolas Drapier, Florian Mauberger, Aladine Chetouani, and Aurelien Chateigner
 
 The source document contains:
 
@@ -144,6 +153,7 @@ and installs with the project dependencies.
 
 The project uses spaCy to split text into tokens
 and remove stopwords and punctuation.
+
 The same pipeline also provides part-of-speech tagging,
 dependency parsing, and named entity recognition.
 This project does not use those components.
@@ -154,14 +164,57 @@ repeatable analysis pipelines.
 
 ## Run the Project
 
+Install Git and [uv](https://docs.astral.sh/uv/)
+before setting up the project.
+
 Follow the [Professional Python Workflow Guide](https://denisecase.github.io/pro-analytics-02/)
-to set up your machine and project environment.
+for additional setup instructions.
+
+Clone the repository:
+
+```shell
+git clone https://github.com/Brandon112123/nlp-06-nlp-pipeline-custom.git
+cd nlp-06-nlp-pipeline-custom
+```
+
+Install Python and the project dependencies:
+
+```shell
+uv python install 3.14
+uv sync
+```
 
 From a VS Code terminal in the project root:
 
 ```shell
 uv run python -m nlp.pipeline_web_html
 ```
+
+An internet connection is required to retrieve the research article.
+
+## Small Technical Modification
+
+- **Modification:** Changed the token frequency chart from displaying 20 tokens to 15 tokens in `stage04_analyze.py`.
+- **Purpose:** Make the chart less crowded and easier to read.
+- **Prediction:** The chart would display fewer tokens without changing the underlying data.
+- **Result:** The chart successfully displayed 15 tokens, while the token count, unique token count, and type-token ratio remained unchanged.
+- **What I learned:** Small changes to visualization settings can improve readability without affecting the underlying analysis.
+
+[Technical Modification Commit](https://github.com/Brandon112123/nlp-06-nlp-pipeline-custom/commit/c1abc74)
+
+## Custom Application
+
+The original pipeline was modified to analyze a research article
+on artificial intelligence in military operations.
+
+The following files were updated:
+
+- `config.py` - changed the research article URL and output filenames.
+- `stage04_analyze.py` - updated visualization filenames.
+- `test_smoke.py` - updated the expected visualization filenames.
+
+The original project outputs were preserved,
+allowing comparison between the original and custom research articles.
 
 ## Results
 
@@ -174,7 +227,7 @@ It calculates NLP features,
 produces frequency visualizations,
 and writes the results to a CSV file.
 
-Successful execution is expected to produce:
+Successful execution produces:
 
 ```shell
 ========================
@@ -182,26 +235,66 @@ Pipeline executed successfully!
 ========================
 ```
 
-The original example creates the following files:
+The custom application creates the following files:
 
 - `project.log` - pipeline execution log.
-- `data/raw/case_raw.html` - original HTML document.
-- `data/processed/case_processed.csv` - processed NLP dataset.
-- `data/processed/case_top_tokens.png` - token frequency bar chart.
-- `data/processed/case_wordcloud.png` - word cloud visualization.
+- `data/raw/military_ai_raw.html` - original HTML document.
+- `data/processed/military_ai_processed.csv` - processed NLP dataset.
+- `data/processed/military_ai_top_tokens.png` - token frequency bar chart.
+- `data/processed/military_ai_wordcloud.png` - word cloud visualization.
 
-These artifacts provide evidence of successful
-data acquisition, validation, transformation,
-analysis, and persistence.
+### Comparison of Results
 
-Custom project results will be added after
-the customized pipeline is executed.
+| Metric | Original | Custom |
+| --- | ---: | ---: |
+| Abstract word count | 177 | 171 |
+| Cleaned tokens | 130 | 111 |
+| Unique tokens | 118 | 93 |
+| Type-token ratio | 0.9077 | 0.8378 |
+| Author count | 38 | 4 |
 
-### Example Visualizations
+The custom article had a lower type-token ratio,
+indicating more repetition in its cleaned vocabulary
+compared with the original article.
 
-![Top Tokens](docs/images/case_top_tokens.png)
+### Custom Visualizations
 
-![Word Cloud](docs/images/case_wordcloud.png)
+#### Token Frequency Chart
+
+![Military AI Top Tokens](docs/images/military_ai_top_tokens.png)
+
+#### Word Cloud
+
+![Military AI Word Cloud](docs/images/military_ai_wordcloud.png)
+
+## Interpretation
+
+The most frequent tokens were systems, accountability,
+judgment, and governance. Each appeared three times.
+
+These results suggest that accountability, governance,
+and human judgment are important themes in the selected
+military AI research article.
+
+The analysis demonstrates how NLP can identify recurring
+vocabulary and provide a starting point for further research.
+
+## Limitations
+
+The analysis is limited to one research abstract rather
+than the full article or multiple research papers.
+
+Word frequency does not fully capture the context
+or meaning of individual terms.
+
+## Next Steps
+
+Future research could expand the pipeline to analyze
+multiple military AI research articles and compare
+recurring themes across different publications.
+
+Additional NLP techniques, such as topic modeling,
+could help identify broader patterns.
 
 ## Verification
 
@@ -211,14 +304,20 @@ Run the automated tests:
 uv run python -m pytest
 ```
 
+The custom project passed its local smoke test
+with 82.46% code coverage, exceeding the required 20%.
+
 ## Project Documentation
 
 The [hosted documentation site](https://brandon112123.github.io/nlp-06-nlp-pipeline-custom/)
 uses Zensical and GitHub Pages.
 
-The documentation site is used to present the project report,
-covering such sections as data, methods, results, visualizations,
-interpretation, and conclusions.
+The documentation site presents the project report,
+covering data, methods, results, visualizations,
+interpretation, limitations, and next steps.
+
+The complete report is also available in
+[docs/index.md](docs/index.md).
 
 For additional context about traditional NLP
 and modern language-model approaches,
@@ -271,6 +370,7 @@ uvx prek update --freeze --cooldown-days 7
 git add -A
 uvx prek run --all-files
 # repeat if changes were made
+git add -A
 uvx prek run --all-files
 ```
 
@@ -322,4 +422,3 @@ testing, documentation, and code quality.
 - [Professional Python Workflow Guide](https://denisecase.github.io/pro-analytics-02/)
 - [Citation](CITATION.cff)
 - [License](LICENSE)
-done
