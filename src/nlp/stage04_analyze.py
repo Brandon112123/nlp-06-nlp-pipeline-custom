@@ -196,7 +196,7 @@ def run_analyze(
     df: pd.DataFrame,
     LOG: logging.Logger,
     output_dir: Path = Path("data/processed"),
-    top_n: int = 20,
+    top_n: int = 15,
 ) -> None:
     """Analyze the transformed DataFrame and produce visualizations.
 
